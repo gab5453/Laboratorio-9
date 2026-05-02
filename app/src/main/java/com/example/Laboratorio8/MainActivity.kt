@@ -64,9 +64,10 @@ fun SmartHome() {
 
         Spacer(modifier = Modifier.height(32.dp))
 
-        // NUEVO: Botón que modifica un estado que NO afecta a LightBulb
+        Text("Veces refrescado: $refreshCounter")
+
         Button(onClick = { refreshCounter++ }) {
-            Text("Refrescar UI (Clics: $refreshCounter)")
+            Text("Refrescar UI")
         }
     }
 }
