@@ -25,24 +25,35 @@ class MainActivity : ComponentActivity() {
         }
     }
 }
+
 @Composable
 fun SmartHome() {
     // Trazabilidad: Log para observar recomposición del Padre
     Log.d("RECOMPOSE", "DIBUJANDO PADRE (SmartHome)")
+
     // Estado Hoisting: El padre posee la verdad
     var isLightOn by remember { mutableStateOf(false) }
+
+    // Estado independiente para forzar la actualización de la UI
+    var refreshCounter by remember { mutableIntStateOf(0) }
+
     Column(
         modifier = Modifier.fillMaxSize().padding(24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        Text(text = "Centro de Control Domótico", style =
-        MaterialTheme.typography.headlineMedium)
+        Text(
+            text = "Centro de Control Domótico",
+            style = MaterialTheme.typography.headlineMedium
+        )
 
         Spacer(modifier = Modifier.height(32.dp))
+
         // Enviamos el estado AL HIJO y una lambda para recibir cambios
         LightBulb(isOn = isLightOn)
+
         Spacer(modifier = Modifier.height(32.dp))
+
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text("Interruptor Principal")
             Switch(
@@ -50,8 +61,16 @@ fun SmartHome() {
                 onCheckedChange = { isLightOn = it }
             )
         }
+
+        Spacer(modifier = Modifier.height(32.dp))
+
+        // NUEVO: Botón que modifica un estado que NO afecta a LightBulb
+        Button(onClick = { refreshCounter++ }) {
+            Text("Refrescar UI (Clics: $refreshCounter)")
+        }
     }
 }
+
 @Composable
 fun LightBulb(isOn: Boolean) {
     // Trazabilidad: Log para observar recomposición del Hijo
